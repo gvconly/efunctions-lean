@@ -1,0 +1,432 @@
+== Fri Nov 20 07:11:40 PM EST 2026
+
+==================== the project: lean / lake
+leanprover/lean4:v4.34.1
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+
+==================== checksums against gvconly/exp-alpha-lean, commit 8f5679f (59 files; only failures are listed)
+(end of list)
+
+==================== files ClaudeLean/*.lean which are neither of the 55 nor EF*
+Basic.lean
+(end of list)
+
+==================== EF files differing from the server copies
+CHANGED: EFPolyDeg
+(end of list)
+
+==================== source statistics
+EF files: 75    lines: 14200
+files of the exponents paper: 55    lines: 7020
+occurrences of sorry / admit / native_decide / axiom declarations in ClaudeLean/*.lean (expected: none):
+(end of list)
+
+==================== lake build 
+warning: ClaudeLean/WronskianGen.lean:40:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ClaudeLean/WronskianGen.lean:48:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ClaudeLean/WronskianGen.lean:109:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/WronskianGen.lean:117:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/WronskianGen.lean:166:0: 'ExpAlpha.wronskian_lemma_gen' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ZeroCore.lean:132:0: 'ExpAlpha.zero_estimate_core' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/PSRel.lean:68:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ClaudeLean/Prop311.lean:54:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Prop311.lean:56:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ClaudeLean/Prop311.lean:87:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Prop311.lean:89:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ClaudeLean/Prop311.lean:189:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Prop311.lean:192:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/Prop311.lean:228:0: 'ExpAlpha.prop311_ineq' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/Prop311Final.lean:61:73: `if_true` has been deprecated: Use `ite_true` instead
+warning: ClaudeLean/Prop311Final.lean:61:37: This simp argument is unused:
+  Finset.sum_ite_eq
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+warning: ClaudeLean/Prop311Final.lean:108:2: Try this: 
+  haveI̵
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+info: ClaudeLean/Prop311Final.lean:152:0: 'ExpAlpha.prop311' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/MaxSlope.lean:29:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/MaxSlope.lean:33:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/MaxSlope.lean:92:0: 'ExpAlpha.exists_max_slope' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/Graded.lean:29:34: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: ClaudeLean/Graded.lean:29:34: This simp argument is unused:
+  Polynomial.finset_sum_coeff
+Hint: Omit it from the simp argument list.
+  [apply] simp [Qk, Polynomial.coeff_coe, Polynomial.coeff_C_mul, PowerSeries.coeff_smul]
+warning: ClaudeLean/Graded.lean:29:63: This simp argument is unused:
+  Polynomial.coeff_C_mul
+Hint: Omit it from the simp argument list.
+  [apply] simp [Qk, Polynomial.coeff_coe, Polynomial.finset_sum_coeff, PowerSeries.coeff_smul]
+warning: ClaudeLean/Graded.lean:30:4: This simp argument is unused:
+  PowerSeries.coeff_smul
+Hint: Omit it from the simp argument list.
+  [apply] simp [Qk, Polynomial.coeff_coe, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul]
+warning: ClaudeLean/Graded.lean:73:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Graded.lean:75:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ClaudeLean/Graded.lean:151:19: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: ClaudeLean/Graded.lean:204:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Graded.lean:206:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/Graded.lean:235:0: 'ExpAlpha.zero_estimate_graded' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/Assemble.lean:37:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/Assemble.lean:39:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/Assemble.lean:95:0: 'ExpAlpha.prop312' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/RowsDet.lean:88:0: 'ExpAlpha.rows_of_subrows' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ExpTail.lean:39:0: 'ExpAlpha.complex_exp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: ClaudeLean/DoubleSum.lean:16:8: this tactic is never executed
+warning: ClaudeLean/DoubleSum.lean:17:8: this tactic is never executed
+warning: ClaudeLean/DoubleSum.lean:16:8: Unused tactic linter: `exact Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk (fun p => f p.1 p.2) J` does nothing
+warning: ClaudeLean/DoubleSum.lean:17:8: Unused tactic linter: `(rw [Finset.Nat.antidiagonal_eq_map]; simp [Finset.sum_map])` does nothing
+info: ClaudeLean/TailId.lean:88:0: 'ExpAlpha.norm_eval_one_mul_exp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: ClaudeLean/SiegelK.lean:82:23: Variable name `α` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+warning: ClaudeLean/SiegelK.lean:82:25: Variable name `β` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+warning: ClaudeLean/SiegelK.lean:82:33: Variable name `A` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+info: ClaudeLean/SiegelK.lean:85:0: 'ExpAlpha.siegelK' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/TailId2.lean:49:6: this tactic is never executed
+warning: ClaudeLean/TailId2.lean:48:19: Unused tactic linter: `done` does nothing
+warning: ClaudeLean/TailId2.lean:49:6: Unused tactic linter: `(field_simp; ring)` does nothing
+info: ClaudeLean/TailId2.lean:63:0: 'ExpAlpha.norm_eval_one_mul_exp_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: ClaudeLean/SiegelMat.lean:26:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: ClaudeLean/SiegelMat.lean:28:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/SiegelMat.lean:29:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ClaudeLean/SiegelMat.lean:73:6: this tactic is never executed
+warning: ClaudeLean/SiegelMat.lean:72:19: Unused tactic linter: `done` does nothing
+warning: ClaudeLean/SiegelMat.lean:73:6: Unused tactic linter: `(field_simp; ring)` does nothing
+warning: ClaudeLean/SiegelMat.lean:115:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ClaudeLean/SiegelMat.lean:120:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+info: ClaudeLean/SiegelMat.lean:181:0: 'ExpAlpha.mulVec_sMat' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/HouseAux.lean:45:0: 'ExpAlpha.house_div_natCast_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClaudeLean/SiegelSys.lean:156:0: 'ExpAlpha.siegel_solution' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/FormSmall.lean:93:8: this tactic is never executed
+warning: ClaudeLean/FormSmall.lean:93:8: Unused tactic linter: `exact Polynomial.natDegree_map_le _ _` does nothing
+info: ClaudeLean/FormSmall.lean:100:0: 'ExpAlpha.norm_form_le' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/FormsId.lean:68:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ClaudeLean/FormsId.lean:70:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: ClaudeLean/FormsId.lean:85:0: 'ExpAlpha.forms_identity' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/QBound.lean:38:6: this tactic is never executed
+warning: ClaudeLean/QBound.lean:37:19: Unused tactic linter: `done` does nothing
+warning: ClaudeLean/QBound.lean:38:6: Unused tactic linter: `(field_simp; ring)` does nothing
+info: ClaudeLean/QBound.lean:171:0: 'ExpAlpha.house_numer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClaudeLean/IntData.lean:76:0: 'ExpAlpha.exists_integral_basis' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/Package1.lean:155:0: 'ExpAlpha.exists_system_data' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/Package2.lean:20:4: this tactic is never executed
+warning: ClaudeLean/Package2.lean:21:4: this tactic is never executed
+warning: ClaudeLean/Package2.lean:20:4: Unused tactic linter: `exact (le_abs_self _).trans (Complex.abs_re_le_norm z)` does nothing
+warning: ClaudeLean/Package2.lean:21:4: Unused tactic linter: `exact (le_abs_self _).trans (Complex.abs_re_le_abs z)` does nothing
+info: ClaudeLean/Package2.lean:114:0: 'ExpAlpha.forms_qI_le' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/Package3.lean:141:10: this tactic is never executed
+warning: ClaudeLean/Package3.lean:141:10: Unused tactic linter: `field_simp` does nothing
+info: ClaudeLean/Package3.lean:168:0: 'ExpAlpha.approx_package' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/Bridge1.lean:181:0: 'ExpAlpha.SmB_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: ClaudeLean/Measure.lean:170:8: this tactic is never executed
+warning: ClaudeLean/Measure.lean:169:21: Unused tactic linter: `done` does nothing
+warning: ClaudeLean/Measure.lean:170:8: Unused tactic linter: `(field_simp; ring)` does nothing
+warning: ClaudeLean/Measure.lean:285:8: this tactic is never executed
+warning: ClaudeLean/Measure.lean:285:8: Unused tactic linter: `field_simp` does nothing
+info: ClaudeLean/Measure.lean:442:0: 'ExpAlpha.measure_theorem' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmA1.lean:58:0: 'ExpAlpha.esymm_conj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: ClaudeLean/ThmA2.lean:23:16: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: ClaudeLean/ThmA2.lean:78:4: this tactic is never executed
+warning: ClaudeLean/ThmA2.lean:78:4: Unused tactic linter: `ring` does nothing
+info: ClaudeLean/ThmA2.lean:107:0: 'ExpAlpha.prod_linear_eq_sum_esymm' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/ThmA3.lean:17:2: Try this: 
+  letI̵
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+info: ClaudeLean/ThmA3.lean:80:0: 'ExpAlpha.indep_over_field' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmA4.lean:85:0: 'ExpAlpha.theta_eq' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmA5a.lean:147:0: 'ExpAlpha.final_arith' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/ThmA5b.lean:135:6: this tactic is never executed
+warning: ClaudeLean/ThmA5b.lean:135:6: Unused tactic linter: `exact pow_eq_zero h7` does nothing
+warning: ClaudeLean/ThmA5b.lean:397:4: this tactic is never executed
+warning: ClaudeLean/ThmA5b.lean:398:4: this tactic is never executed
+warning: ClaudeLean/ThmA5b.lean:397:4: Unused tactic linter: `(unfold nA; exact h)` does nothing
+warning: ClaudeLean/ThmA5b.lean:398:4: Unused tactic linter: `(unfold nA; rw [← Set.finrank]; exact h)` does nothing
+info: ClaudeLean/ThmA5b.lean:421:0: 'ExpAlpha.theoremA' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmA5b.lean:422:0: 'ExpAlpha.theoremA_cor' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmB1.lean:115:0: 'ExpAlpha.theoremA_trace_zero' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/ThmB2.lean:22:6: this tactic is never executed
+warning: ClaudeLean/ThmB2.lean:22:6: Unused tactic linter: `exact IsIntegral.of_finite ℚ r` does nothing
+info: ClaudeLean/ThmB2.lean:112:0: 'ExpAlpha.nA_eq_of_trace_ne_zero' depends on axioms: [propext, choice, Quot.sound]
+info: ClaudeLean/ThmB3.lean:186:0: 'ExpAlpha.theoremA_even' depends on axioms: [propext, choice, Quot.sound]
+warning: ClaudeLean/ThmB4.lean:129:4: this tactic is never executed
+warning: ClaudeLean/ThmB4.lean:129:4: Unused tactic linter: `(
+  have hrepr : (Basis.ofVectorSpace ℚ ℂ).repr (t i) = 0 :=
+    by
+    apply Finsupp.ext
+    intro l
+    exact
+      key
+        ((Finsupp.lapply l : (Basis.ofVectorSpaceIndex ℚ ℂ →₀ ℚ) →ₗ[ℚ] ℚ).comp
+          (Basis.ofVectorSpace ℚ ℂ).repr.toLinearMap)
+        i
+  exact (LinearEquiv.map_eq_zero_iff _).mp hrepr)` does nothing
+info: ClaudeLean/ThmB4.lean:205:0: 'ExpAlpha.nA_eq_finrank_Ekfun' depends on axioms: [propext, choice, Quot.sound]
+Build completed successfully (8980 jobs).
+real	0m6.656s
+
+==================== lake build ClaudeLean.EFSym
+Build completed successfully (8997 jobs).
+real	0m6.834s
+
+==================== lake build ClaudeLean.EFFlow
+Build completed successfully (8929 jobs).
+real	0m6.446s
+
+==================== lake build ClaudeLean.EFPolyDeg
+Build completed successfully (8993 jobs).
+real	0m11.356s
+
+==================== lake build ClaudeLean.EFTransc
+Build completed successfully (8993 jobs).
+real	0m7.308s
+
+==================== axioms and statements
+'ExpAlpha.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.main_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.measure_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.root_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.problem1_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.problem1_sym_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.n1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.valAt_mem_conjVals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.mono_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.poly_measure_supp_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.poly_measure_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimMono_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_transc_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimPow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimPow_of_linIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFun.main_goal : EFun.MainGoal
+def EFun.MainGoal : Prop :=
+EFun.SystemInput → EFun.MultiplicityInput → ∀ (n : ℕ), EFun.Measure n
+def EFun.Measure : ℕ → Prop :=
+fun n =>
+  ∀ (g : Fin n → PowerSeries ℚ),
+    (∀ (i : Fin n), EFun.IsEFunction (g i)) →
+      EFun.ValuesIndependent g →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ c,
+              0 < c ∧
+                ∀ (h : Fin (n + 1) → ℤ),
+                  h ≠ 0 → c * EFun.height h ^ (-↑n - ε) ≤ |↑(h 0) + ∑ i, ↑(h i.succ) * EFun.val1 (g i)|
+def EFun.height : {n : ℕ} → (Fin n → ℤ) → ℝ :=
+fun {n} h => max 1 ↑(Finset.univ.sup fun i => (h i).natAbs)
+def EFun.val1 : PowerSeries ℚ → ℝ :=
+fun g => ∑' (N : ℕ), ↑((PowerSeries.coeff N) g)
+def EFun.ValuesIndependent : {n : ℕ} → (Fin n → PowerSeries ℚ) → Prop :=
+fun {n} g => ∀ (h : Fin (n + 1) → ℤ), ↑(h 0) + ∑ i, ↑(h i.succ) * EFun.val1 (g i) = 0 → h = 0
+structure EFun.IsEFunction (g : PowerSeries ℚ) : Prop
+number of parameters: 1
+fields:
+  EFun.IsEFunction.holonomic : EFun.Holonomic g
+  EFun.IsEFunction.growth : ∃ C, ∀ (N : ℕ), |EFun.ecoeff g N| ≤ ↑C ^ (N + 1)
+  EFun.IsEFunction.denominators : ∃ C,
+      ∀ (N : ℕ), ∃ Δ, 0 < Δ ∧ Δ ≤ C ^ (N + 1) ∧ ∀ N' ≤ N, ∃ z, ↑Δ * EFun.ecoeff g N' = ↑z
+constructor:
+  EFun.IsEFunction.mk {g : PowerSeries ℚ} (holonomic : EFun.Holonomic g)
+    (growth : ∃ C, ∀ (N : ℕ), |EFun.ecoeff g N| ≤ ↑C ^ (N + 1))
+    (denominators : ∃ C, ∀ (N : ℕ), ∃ Δ, 0 < Δ ∧ Δ ≤ C ^ (N + 1) ∧ ∀ N' ≤ N, ∃ z, ↑Δ * EFun.ecoeff g N' = ↑z) :
+    EFun.IsEFunction g
+def EFun.Holonomic : PowerSeries ℚ → Prop :=
+fun g => ∃ r p, p ≠ 0 ∧ ∑ i, ↑(p i) * EFun.pderiv^[↑i] g = 0
+def EFun.ecoeff : PowerSeries ℚ → ℕ → ℚ :=
+fun g N => ↑N.factorial * (PowerSeries.coeff N) g
+def EFun.pderiv : PowerSeries ℚ → PowerSeries ℚ :=
+fun g => PowerSeries.mk fun N => (↑N + 1) * (PowerSeries.coeff (N + 1)) g
+def EFun.SystemInput : Prop :=
+∀ (n : ℕ) (g : Fin n → PowerSeries ℚ),
+  (∀ (i : Fin n), EFun.IsEFunction (g i)) →
+    EFun.ValuesIndependent g →
+      ∃ m f S0 i0 c φ,
+        f 0 = 1 ∧
+          (∀ (l : Fin (m + 1)), EFun.IsEFunction (f l)) ∧
+            (∀ (p : Fin (m + 1) → Polynomial ℂ), ∑ l, ↑(p l) * EFun.cmap (f l) = 0 → p = 0) ∧
+              (∀ (l : Fin (m + 1)), PowerSeries.X ^ i0 * EFun.pderiv (f l) = ∑ j, ↑(S0 l j) * f j) ∧
+                (∀ (i : Fin n), EFun.val1 (g i) = ∑ l, ↑(c i l) * EFun.val1 (f l)) ∧
+                  φ 1 = 1 ∧
+                    (∀ z ∈ EFun.Disc,
+                        ∀ (a b : Fin (m + 1)),
+                          HasDerivAt (fun w => φ w a b)
+                            (-(φ z * EFun.sysMatrix (S0.map (Polynomial.map (algebraMap ℚ ℂ))) i0 z) a b) z) ∧
+                      ∀ (a b : Fin (m + 1)), ∃ κ, EFun.NilssonGE (fun z => φ z a b) κ
+def EFun.MultiplicityInput : Prop :=
+∀ (q : ℕ) (A0 : Matrix (Fin q) (Fin q) (Polynomial ℂ)) (i0 : ℕ),
+  EFun.RegularAtZero A0 i0 →
+    ∃ c1,
+      ∀ (N : ℕ) (P : Fin q → Polynomial ℂ),
+        (∀ (i : Fin q), (P i).natDegree ≤ N) →
+          ∀ (J : ℕ) (Y : Fin J → ℂ → Fin q → ℂ) (κ : Fin J → ℝ),
+            (∀ (j : Fin J), EFun.SolvesOn A0 i0 (Y j)) →
+              (LinearIndependent ℂ fun j z => EFun.remainder P (Y j) ↑z) →
+                (∀ (j : Fin J), EFun.NilssonGE (EFun.remainder P (Y j)) (κ j)) →
+                  ∀ (τ : ℤ),
+                    (↑N + 1) * (↑q - ↑(EFun.rho A0 i0 P)) - ↑τ ≤ ∑ j, κ j →
+                      -↑c1 ≤ τ ∧
+                        (0 ≤ τ →
+                          τ ≤ ↑N - ↑c1 →
+                            ∀ (α : ℂ), α ≠ 0 → q ≤ EFun.rankAt A0 i0 P α (τ + ↑c1 - 1).toNat + EFun.rho A0 i0 P)
+def EFun.valAt : PowerSeries ℚ → ℝ → ℝ :=
+fun G x => ∑' (N : ℕ), ↑((PowerSeries.coeff N) G) * x ^ N
+def EFun.efun : PowerSeries ℚ → ℂ → ℂ :=
+fun g z => ∑' (N : ℕ), EFun.cc g N * z ^ N
+def EFun.cc : PowerSeries ℚ → ℕ → ℂ :=
+fun g N => ↑((PowerSeries.coeff N) g)
+def EFun.conjVals : PowerSeries ℚ → ℝ → Multiset ℂ :=
+fun F α => Multiset.map (EFun.efun F) ((minpoly ℚ α).aroots ℂ)
+def EFun.n1 : PowerSeries ℚ → ℝ → ℕ :=
+fun F α => Module.finrank ℚ ↥(Submodule.span ℚ (Set.range fun k => (EFun.conjVals F α).esymm ↑k))
+def EFun.IndepR : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} v => ∀ (h : Fin (n + 1) → ℤ), ↑(h 0) + ∑ i, ↑(h i.succ) * v i = 0 → h = 0
+def EFun.RepR : {n : ℕ} → (Fin n → ℝ) → ℝ → Prop :=
+fun {n} v x => ∃ e r, e ≠ 0 ∧ ↑e * x = ↑(r 0) + ∑ i, ↑(r i.succ) * v i
+EFun.measure_dep : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ {m : ℕ} (c : Fin m → PowerSeries ℚ),
+    (∀ (k : Fin m), EFun.IsEFunction (c k)) →
+      ∃ n s,
+        n ≤ m ∧
+          (EFun.IndepR fun i => EFun.val1 (c (s i))) ∧
+            (∀ (k : Fin m), EFun.RepR (fun i => EFun.val1 (c (s i))) (EFun.val1 (c k))) ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ κ,
+                    0 < κ ∧
+                      ∀ (a : Fin (m + 1) → ℤ),
+                        ↑(a 0) + ∑ k, ↑(a k.succ) * EFun.val1 (c k) ≠ 0 →
+                          κ * EFun.height a ^ (-(↑n + ε)) ≤ |↑(a 0) + ∑ k, ↑(a k.succ) * EFun.val1 (c k)|
+EFun.root_measure : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ {d : ℕ},
+    1 ≤ d →
+      ∀ (χ : Polynomial ℝ),
+        χ.Monic →
+          χ.natDegree = d →
+            ∀ (c : Fin d → PowerSeries ℚ),
+              (∀ (k : Fin d), EFun.IsEFunction (c k)) →
+                (∀ (k : Fin d), χ.coeff ↑k = EFun.val1 (c k)) →
+                  ∀ (lam : ℝ),
+                    Polynomial.eval lam χ = 0 →
+                      Irrational lam →
+                        ∃ n s,
+                          n ≤ d ∧
+                            (EFun.IndepR fun i => EFun.val1 (c (s i))) ∧
+                              (∀ (k : Fin d), EFun.RepR (fun i => EFun.val1 (c (s i))) (EFun.val1 (c k))) ∧
+                                ∀ (ε : ℝ),
+                                  0 < ε →
+                                    ∃ C,
+                                      0 < C ∧ ∀ (p : ℤ) (q : ℕ), 0 < q → C / ↑q ^ (↑(d * (n + 1)) + ε) ≤ |lam - ↑p / ↑q|
+EFun.problem1_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (F : PowerSeries ℚ),
+      EFun.IsEFunction F →
+        ∀ (α : ℝ),
+          IsIntegral ℚ α →
+            α ≠ 0 →
+              Irrational (EFun.valAt F α) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (p : ℤ) (q : ℕ),
+                          0 < q →
+                            C / ↑q ^ (↑((minpoly ℚ α).natDegree * ((minpoly ℚ α).natDegree + 1)) + ε) ≤
+                              |EFun.valAt F α - ↑p / ↑q|
+EFun.problem1_sym_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (F : PowerSeries ℚ),
+      EFun.IsEFunction F →
+        ∀ (α : ℝ),
+          IsIntegral ℚ α →
+            α ≠ 0 →
+              Irrational (EFun.valAt F α) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (p : ℤ) (q : ℕ),
+                          0 < q → C / ↑q ^ (↑((minpoly ℚ α).natDegree * EFun.n1 F α) + ε) ≤ |EFun.valAt F α - ↑p / ↑q|
+EFun.n1_le : ∀ (F : PowerSeries ℚ) (α : ℝ), EFun.n1 F α ≤ (minpoly ℚ α).natDegree + 1
+EFun.valAt_mem_conjVals : ∀ (F : PowerSeries ℚ) (α : ℝ), IsIntegral ℚ α → ↑(EFun.valAt F α) ∈ EFun.conjVals F α
+def EFun.monoSet : {m : ℕ} → (Fin m → PowerSeries ℚ) → ℕ → Set ℝ :=
+fun {m} g d => {x | ∃ t, ∑ i, t i ≤ d ∧ x = ∏ i, EFun.val1 (g i) ^ t i}
+def EFun.dimMono : {m : ℕ} → (Fin m → PowerSeries ℚ) → ℕ → ℕ :=
+fun {m} g d => Module.finrank ℚ ↥(Submodule.span ℚ (EFun.monoSet g d))
+def EFun.degFs : (m : ℕ) → ℕ → Finset (Fin m →₀ ℕ) :=
+fun m d => {t ∈ EFun.boxFs m d | t ≠ 0 ∧ ∑ i, t i ≤ d}
+def EFun.powSet : PowerSeries ℚ → ℕ → Set ℝ :=
+fun g d => {x | ∃ j ≤ d, x = EFun.val1 g ^ j}
+def EFun.dimPow : PowerSeries ℚ → ℕ → ℕ :=
+fun g d => Module.finrank ℚ ↥(Submodule.span ℚ (EFun.powSet g d))
+EFun.poly_measure_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ {m : ℕ} (g : Fin m → PowerSeries ℚ),
+      (∀ (i : Fin m), EFun.IsEFunction (g i)) →
+        ∀ (d : ℕ) (ε : ℝ),
+          0 < ε →
+            ∃ κ,
+              0 < κ ∧
+                ∀ (P : MvPolynomial (Fin m) ℤ) (H : ℝ),
+                  P.totalDegree ≤ d →
+                    1 ≤ H →
+                      (∀ (t : Fin m →₀ ℕ), |↑(P.coeff t)| ≤ H) →
+                        (MvPolynomial.aeval fun i => EFun.val1 (g i)) P ≠ 0 →
+                          κ * H ^ (-(↑(EFun.dimMono g d) - 1 + ε)) ≤ |(MvPolynomial.aeval fun i => EFun.val1 (g i)) P|
+@EFun.dimMono_le : ∀ {m : ℕ} (g : Fin m → PowerSeries ℚ) (d : ℕ),
+  1 ≤ EFun.dimMono g d ∧ EFun.dimMono g d ≤ (EFun.degFs m d).card + 1
+EFun.pow_measure_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (g : PowerSeries ℚ),
+      EFun.IsEFunction g →
+        ∀ (d : ℕ) (ε : ℝ),
+          0 < ε →
+            ∃ κ,
+              0 < κ ∧
+                ∀ (P : Polynomial ℤ) (H : ℝ),
+                  P.natDegree ≤ d →
+                    1 ≤ H →
+                      (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                        (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                          κ * H ^ (-(↑(EFun.dimPow g d) - 1 + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|
+EFun.dimPow_le : ∀ (g : PowerSeries ℚ) (d : ℕ), 1 ≤ EFun.dimPow g d ∧ EFun.dimPow g d ≤ d + 1
+EFun.dimPow_of_linIndep : ∀ (g : PowerSeries ℚ) (d : ℕ),
+  (LinearIndependent ℚ fun j => EFun.val1 g ^ ↑j) → EFun.dimPow g d = d + 1
+EFun.pow_measure_indep : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ (g : PowerSeries ℚ),
+    EFun.IsEFunction g →
+      ∀ (d : ℕ),
+        (LinearIndependent ℚ fun j => EFun.val1 g ^ ↑j) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ κ,
+                0 < κ ∧
+                  ∀ (P : Polynomial ℤ) (H : ℝ),
+                    P.natDegree ≤ d →
+                      1 ≤ H →
+                        (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                          (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                            κ * H ^ (-(↑d + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|
+EFun.pow_measure_transc_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (g : PowerSeries ℚ),
+      EFun.IsEFunction g →
+        Transcendental ℚ (EFun.val1 g) →
+          ∀ (d : ℕ) (ε : ℝ),
+            0 < ε →
+              ∃ κ,
+                0 < κ ∧
+                  ∀ (P : Polynomial ℤ) (H : ℝ),
+                    P.natDegree ≤ d →
+                      1 ≤ H →
+                        (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                          (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                            κ * H ^ (-(↑d + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|

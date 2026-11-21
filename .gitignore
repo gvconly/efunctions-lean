@@ -2,3 +2,7 @@
 probe/
 *.olean
 batch*_report.txt
+/efun_b*_report.txt
+build_and_audit_report.txt
+build_and_audit_full.log
+Check.lean
