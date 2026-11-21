@@ -80,8 +80,8 @@ The Lean and Mathlib versions are pinned in `lean-toolchain` and `lake-manifest.
 
 verifies the checksums of the sources (`SHA256SUMS`), scans them for `sorry` and `axiom`, builds the
 library, and prints the axioms and the exact statements of the final theorems
-(`tools/Audit.lean`) into `build_and_audit_report.txt`. The report of the build on the author's server
-is in `docs/build-reports/`.
+(`tools/Audit.lean`) into `build_and_audit_report.txt`. The report of this script on a fresh clone
+(commit `bfaa632`) and the report of the last build during the development are in `docs/build-reports/`.
 
 To check one theorem by hand:
 

@@ -1,0 +1,271 @@
+== Sat Nov 21 08:23:49 AM EST 2026
+== commit: bfaa6326a43c544faba5cede16a58e758872429b
+== toolchain: leanprover/lean4:v4.34.1    Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+
+==================== integrity of the sources (SHA256SUMS; only failures are listed)
+(end of list; 135 files in the manifest)
+
+==================== Lean files which are not in the manifest (expected: none)
+(end of list)
+
+==================== statistics
+exponents paper (ClaudeLean/*.lean except EF*): 55 files, 7020 lines
+E-function paper (ClaudeLean/EF*.lean):          75 files, 14200 lines
+
+==================== sorry / admit / native_decide / axiom declarations (expected: none)
+(end of list)
+
+==================== build: errors (expected: none)
+(end of list)
+
+==================== build: summary
+543:Build completed successfully (9055 jobs).
+real	3m6.262s
+
+==================== axioms and statements (tools/Audit.lean)
+'ExpAlpha.measure_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.theoremA_cor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.theoremA_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.theoremA_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.nA_eq_of_trace_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpAlpha.nA_eq_finrank_Ekfun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.main_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.measure_dep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.root_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.problem1_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.problem1_sym_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.n1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.valAt_mem_conjVals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.mono_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.poly_measure_supp_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.poly_measure_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimMono_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.pow_measure_transc_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimPow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFun.dimPow_of_linIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFun.main_goal : EFun.MainGoal
+def EFun.MainGoal : Prop :=
+EFun.SystemInput → EFun.MultiplicityInput → ∀ (n : ℕ), EFun.Measure n
+def EFun.Measure : ℕ → Prop :=
+fun n =>
+  ∀ (g : Fin n → PowerSeries ℚ),
+    (∀ (i : Fin n), EFun.IsEFunction (g i)) →
+      EFun.ValuesIndependent g →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ c,
+              0 < c ∧
+                ∀ (h : Fin (n + 1) → ℤ),
+                  h ≠ 0 → c * EFun.height h ^ (-↑n - ε) ≤ |↑(h 0) + ∑ i, ↑(h i.succ) * EFun.val1 (g i)|
+def EFun.height : {n : ℕ} → (Fin n → ℤ) → ℝ :=
+fun {n} h => max 1 ↑(Finset.univ.sup fun i => (h i).natAbs)
+def EFun.val1 : PowerSeries ℚ → ℝ :=
+fun g => ∑' (N : ℕ), ↑((PowerSeries.coeff N) g)
+def EFun.ValuesIndependent : {n : ℕ} → (Fin n → PowerSeries ℚ) → Prop :=
+fun {n} g => ∀ (h : Fin (n + 1) → ℤ), ↑(h 0) + ∑ i, ↑(h i.succ) * EFun.val1 (g i) = 0 → h = 0
+structure EFun.IsEFunction (g : PowerSeries ℚ) : Prop
+number of parameters: 1
+fields:
+  EFun.IsEFunction.holonomic : EFun.Holonomic g
+  EFun.IsEFunction.growth : ∃ C, ∀ (N : ℕ), |EFun.ecoeff g N| ≤ ↑C ^ (N + 1)
+  EFun.IsEFunction.denominators : ∃ C,
+      ∀ (N : ℕ), ∃ Δ, 0 < Δ ∧ Δ ≤ C ^ (N + 1) ∧ ∀ N' ≤ N, ∃ z, ↑Δ * EFun.ecoeff g N' = ↑z
+constructor:
+  EFun.IsEFunction.mk {g : PowerSeries ℚ} (holonomic : EFun.Holonomic g)
+    (growth : ∃ C, ∀ (N : ℕ), |EFun.ecoeff g N| ≤ ↑C ^ (N + 1))
+    (denominators : ∃ C, ∀ (N : ℕ), ∃ Δ, 0 < Δ ∧ Δ ≤ C ^ (N + 1) ∧ ∀ N' ≤ N, ∃ z, ↑Δ * EFun.ecoeff g N' = ↑z) :
+    EFun.IsEFunction g
+def EFun.Holonomic : PowerSeries ℚ → Prop :=
+fun g => ∃ r p, p ≠ 0 ∧ ∑ i, ↑(p i) * EFun.pderiv^[↑i] g = 0
+def EFun.ecoeff : PowerSeries ℚ → ℕ → ℚ :=
+fun g N => ↑N.factorial * (PowerSeries.coeff N) g
+def EFun.pderiv : PowerSeries ℚ → PowerSeries ℚ :=
+fun g => PowerSeries.mk fun N => (↑N + 1) * (PowerSeries.coeff (N + 1)) g
+def EFun.SystemInput : Prop :=
+∀ (n : ℕ) (g : Fin n → PowerSeries ℚ),
+  (∀ (i : Fin n), EFun.IsEFunction (g i)) →
+    EFun.ValuesIndependent g →
+      ∃ m f S0 i0 c φ,
+        f 0 = 1 ∧
+          (∀ (l : Fin (m + 1)), EFun.IsEFunction (f l)) ∧
+            (∀ (p : Fin (m + 1) → Polynomial ℂ), ∑ l, ↑(p l) * EFun.cmap (f l) = 0 → p = 0) ∧
+              (∀ (l : Fin (m + 1)), PowerSeries.X ^ i0 * EFun.pderiv (f l) = ∑ j, ↑(S0 l j) * f j) ∧
+                (∀ (i : Fin n), EFun.val1 (g i) = ∑ l, ↑(c i l) * EFun.val1 (f l)) ∧
+                  φ 1 = 1 ∧
+                    (∀ z ∈ EFun.Disc,
+                        ∀ (a b : Fin (m + 1)),
+                          HasDerivAt (fun w => φ w a b)
+                            (-(φ z * EFun.sysMatrix (S0.map (Polynomial.map (algebraMap ℚ ℂ))) i0 z) a b) z) ∧
+                      ∀ (a b : Fin (m + 1)), ∃ κ, EFun.NilssonGE (fun z => φ z a b) κ
+def EFun.MultiplicityInput : Prop :=
+∀ (q : ℕ) (A0 : Matrix (Fin q) (Fin q) (Polynomial ℂ)) (i0 : ℕ),
+  EFun.RegularAtZero A0 i0 →
+    ∃ c1,
+      ∀ (N : ℕ) (P : Fin q → Polynomial ℂ),
+        (∀ (i : Fin q), (P i).natDegree ≤ N) →
+          ∀ (J : ℕ) (Y : Fin J → ℂ → Fin q → ℂ) (κ : Fin J → ℝ),
+            (∀ (j : Fin J), EFun.SolvesOn A0 i0 (Y j)) →
+              (LinearIndependent ℂ fun j z => EFun.remainder P (Y j) ↑z) →
+                (∀ (j : Fin J), EFun.NilssonGE (EFun.remainder P (Y j)) (κ j)) →
+                  ∀ (τ : ℤ),
+                    (↑N + 1) * (↑q - ↑(EFun.rho A0 i0 P)) - ↑τ ≤ ∑ j, κ j →
+                      -↑c1 ≤ τ ∧
+                        (0 ≤ τ →
+                          τ ≤ ↑N - ↑c1 →
+                            ∀ (α : ℂ), α ≠ 0 → q ≤ EFun.rankAt A0 i0 P α (τ + ↑c1 - 1).toNat + EFun.rho A0 i0 P)
+def EFun.IndepR : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} v => ∀ (h : Fin (n + 1) → ℤ), ↑(h 0) + ∑ i, ↑(h i.succ) * v i = 0 → h = 0
+def EFun.RepR : {n : ℕ} → (Fin n → ℝ) → ℝ → Prop :=
+fun {n} v x => ∃ e r, e ≠ 0 ∧ ↑e * x = ↑(r 0) + ∑ i, ↑(r i.succ) * v i
+EFun.measure_dep : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ {m : ℕ} (c : Fin m → PowerSeries ℚ),
+    (∀ (k : Fin m), EFun.IsEFunction (c k)) →
+      ∃ n s,
+        n ≤ m ∧
+          (EFun.IndepR fun i => EFun.val1 (c (s i))) ∧
+            (∀ (k : Fin m), EFun.RepR (fun i => EFun.val1 (c (s i))) (EFun.val1 (c k))) ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ κ,
+                    0 < κ ∧
+                      ∀ (a : Fin (m + 1) → ℤ),
+                        ↑(a 0) + ∑ k, ↑(a k.succ) * EFun.val1 (c k) ≠ 0 →
+                          κ * EFun.height a ^ (-(↑n + ε)) ≤ |↑(a 0) + ∑ k, ↑(a k.succ) * EFun.val1 (c k)|
+EFun.root_measure : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ {d : ℕ},
+    1 ≤ d →
+      ∀ (χ : Polynomial ℝ),
+        χ.Monic →
+          χ.natDegree = d →
+            ∀ (c : Fin d → PowerSeries ℚ),
+              (∀ (k : Fin d), EFun.IsEFunction (c k)) →
+                (∀ (k : Fin d), χ.coeff ↑k = EFun.val1 (c k)) →
+                  ∀ (lam : ℝ),
+                    Polynomial.eval lam χ = 0 →
+                      Irrational lam →
+                        ∃ n s,
+                          n ≤ d ∧
+                            (EFun.IndepR fun i => EFun.val1 (c (s i))) ∧
+                              (∀ (k : Fin d), EFun.RepR (fun i => EFun.val1 (c (s i))) (EFun.val1 (c k))) ∧
+                                ∀ (ε : ℝ),
+                                  0 < ε →
+                                    ∃ C,
+                                      0 < C ∧ ∀ (p : ℤ) (q : ℕ), 0 < q → C / ↑q ^ (↑(d * (n + 1)) + ε) ≤ |lam - ↑p / ↑q|
+def EFun.valAt : PowerSeries ℚ → ℝ → ℝ :=
+fun G x => ∑' (N : ℕ), ↑((PowerSeries.coeff N) G) * x ^ N
+def EFun.efun : PowerSeries ℚ → ℂ → ℂ :=
+fun g z => ∑' (N : ℕ), EFun.cc g N * z ^ N
+def EFun.cc : PowerSeries ℚ → ℕ → ℂ :=
+fun g N => ↑((PowerSeries.coeff N) g)
+def EFun.conjVals : PowerSeries ℚ → ℝ → Multiset ℂ :=
+fun F α => Multiset.map (EFun.efun F) ((minpoly ℚ α).aroots ℂ)
+def EFun.n1 : PowerSeries ℚ → ℝ → ℕ :=
+fun F α => Module.finrank ℚ ↥(Submodule.span ℚ (Set.range fun k => (EFun.conjVals F α).esymm ↑k))
+EFun.problem1_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (F : PowerSeries ℚ),
+      EFun.IsEFunction F →
+        ∀ (α : ℝ),
+          IsIntegral ℚ α →
+            α ≠ 0 →
+              Irrational (EFun.valAt F α) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (p : ℤ) (q : ℕ),
+                          0 < q →
+                            C / ↑q ^ (↑((minpoly ℚ α).natDegree * ((minpoly ℚ α).natDegree + 1)) + ε) ≤
+                              |EFun.valAt F α - ↑p / ↑q|
+EFun.problem1_sym_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (F : PowerSeries ℚ),
+      EFun.IsEFunction F →
+        ∀ (α : ℝ),
+          IsIntegral ℚ α →
+            α ≠ 0 →
+              Irrational (EFun.valAt F α) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ C,
+                      0 < C ∧
+                        ∀ (p : ℤ) (q : ℕ),
+                          0 < q → C / ↑q ^ (↑((minpoly ℚ α).natDegree * EFun.n1 F α) + ε) ≤ |EFun.valAt F α - ↑p / ↑q|
+EFun.n1_le : ∀ (F : PowerSeries ℚ) (α : ℝ), EFun.n1 F α ≤ (minpoly ℚ α).natDegree + 1
+EFun.valAt_mem_conjVals : ∀ (F : PowerSeries ℚ) (α : ℝ), IsIntegral ℚ α → ↑(EFun.valAt F α) ∈ EFun.conjVals F α
+def EFun.monoSet : {m : ℕ} → (Fin m → PowerSeries ℚ) → ℕ → Set ℝ :=
+fun {m} g d => {x | ∃ t, ∑ i, t i ≤ d ∧ x = ∏ i, EFun.val1 (g i) ^ t i}
+def EFun.dimMono : {m : ℕ} → (Fin m → PowerSeries ℚ) → ℕ → ℕ :=
+fun {m} g d => Module.finrank ℚ ↥(Submodule.span ℚ (EFun.monoSet g d))
+def EFun.degFs : (m : ℕ) → ℕ → Finset (Fin m →₀ ℕ) :=
+fun m d => {t ∈ EFun.boxFs m d | t ≠ 0 ∧ ∑ i, t i ≤ d}
+def EFun.powSet : PowerSeries ℚ → ℕ → Set ℝ :=
+fun g d => {x | ∃ j ≤ d, x = EFun.val1 g ^ j}
+def EFun.dimPow : PowerSeries ℚ → ℕ → ℕ :=
+fun g d => Module.finrank ℚ ↥(Submodule.span ℚ (EFun.powSet g d))
+EFun.poly_measure_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ {m : ℕ} (g : Fin m → PowerSeries ℚ),
+      (∀ (i : Fin m), EFun.IsEFunction (g i)) →
+        ∀ (d : ℕ) (ε : ℝ),
+          0 < ε →
+            ∃ κ,
+              0 < κ ∧
+                ∀ (P : MvPolynomial (Fin m) ℤ) (H : ℝ),
+                  P.totalDegree ≤ d →
+                    1 ≤ H →
+                      (∀ (t : Fin m →₀ ℕ), |↑(P.coeff t)| ≤ H) →
+                        (MvPolynomial.aeval fun i => EFun.val1 (g i)) P ≠ 0 →
+                          κ * H ^ (-(↑(EFun.dimMono g d) - 1 + ε)) ≤ |(MvPolynomial.aeval fun i => EFun.val1 (g i)) P|
+@EFun.dimMono_le : ∀ {m : ℕ} (g : Fin m → PowerSeries ℚ) (d : ℕ),
+  1 ≤ EFun.dimMono g d ∧ EFun.dimMono g d ≤ (EFun.degFs m d).card + 1
+EFun.pow_measure_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (g : PowerSeries ℚ),
+      EFun.IsEFunction g →
+        ∀ (d : ℕ) (ε : ℝ),
+          0 < ε →
+            ∃ κ,
+              0 < κ ∧
+                ∀ (P : Polynomial ℤ) (H : ℝ),
+                  P.natDegree ≤ d →
+                    1 ≤ H →
+                      (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                        (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                          κ * H ^ (-(↑(EFun.dimPow g d) - 1 + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|
+EFun.dimPow_le : ∀ (g : PowerSeries ℚ) (d : ℕ), 1 ≤ EFun.dimPow g d ∧ EFun.dimPow g d ≤ d + 1
+EFun.dimPow_of_linIndep : ∀ (g : PowerSeries ℚ) (d : ℕ),
+  (LinearIndependent ℚ fun j => EFun.val1 g ^ ↑j) → EFun.dimPow g d = d + 1
+EFun.pow_measure_indep : (∀ (n : ℕ), EFun.Measure n) →
+  ∀ (g : PowerSeries ℚ),
+    EFun.IsEFunction g →
+      ∀ (d : ℕ),
+        (LinearIndependent ℚ fun j => EFun.val1 g ^ ↑j) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ κ,
+                0 < κ ∧
+                  ∀ (P : Polynomial ℤ) (H : ℝ),
+                    P.natDegree ≤ d →
+                      1 ≤ H →
+                        (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                          (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                            κ * H ^ (-(↑d + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|
+EFun.pow_measure_transc_main : EFun.SystemInput →
+  EFun.MultiplicityInput →
+    ∀ (g : PowerSeries ℚ),
+      EFun.IsEFunction g →
+        Transcendental ℚ (EFun.val1 g) →
+          ∀ (d : ℕ) (ε : ℝ),
+            0 < ε →
+              ∃ κ,
+                0 < κ ∧
+                  ∀ (P : Polynomial ℤ) (H : ℝ),
+                    P.natDegree ≤ d →
+                      1 ≤ H →
+                        (∀ (j : ℕ), |↑(P.coeff j)| ≤ H) →
+                          (Polynomial.aeval (EFun.val1 g)) P ≠ 0 →
+                            κ * H ^ (-(↑d + ε)) ≤ |(Polynomial.aeval (EFun.val1 g)) P|

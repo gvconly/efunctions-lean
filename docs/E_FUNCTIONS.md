@@ -89,3 +89,8 @@ library and the four top modules (`EFSym`, `EFFlow`, `EFPolyDeg`, `EFTransc`) bu
 final theorems
 
     depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`docs/build-reports/build_and_audit_report_bfaa632.txt` is the report of `tools/build_and_audit.sh` on a
+fresh clone of this repository at commit `bfaa632` (21 November 2026): the checksums of the 135 source
+files agree with `SHA256SUMS`, the whole library is built (9055 jobs, no error), and the 23 audited
+theorems of both parts depend only on the three axioms above.
