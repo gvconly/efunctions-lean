@@ -92,3 +92,8 @@ To check one theorem by hand:
 
 Mathematics: G. V. Chudnovsky (1984 and the accompanying papers). The Lean sources were written by
 Claude (Anthropic) and compiled and checked on the author's server.
+
+## Licence
+
+Copyright 2026 G. V. Chudnovsky. The contents of this repository are licensed under the
+Apache License, Version 2.0; the full text is in `LICENSE`.
